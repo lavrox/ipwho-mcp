@@ -9,7 +9,7 @@ import { createServer } from "./server.js";
 
 const apiKey = process.env.IPWHO_API_KEY?.trim();
 if (!apiKey) {
-  console.error("ipwho-mcp: set the IPWHO_API_KEY environment variable to your IPWho API key (https://www.ipwho.org).");
+  console.error("ipwho-mcp: set the IPWHO_API_KEY environment variable to your IPWho.org API key (https://www.ipwho.org).");
   process.exit(1);
 }
 

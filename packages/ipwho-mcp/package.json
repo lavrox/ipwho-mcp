@@ -1,7 +1,7 @@
 {
   "name": "ipwho-mcp",
   "version": "0.1.0",
-  "description": "Alias for @ipwho/mcp-server, the official MCP server for the IPWho IP geolocation API (ipwho.org). Install @ipwho/mcp-server instead.",
+  "description": "Alias for @ipwho/mcp-server, the official MCP server for the IPWho.org IP geolocation API. Install @ipwho/mcp-server instead.",
   "license": "MIT",
   "type": "module",
   "bin": {

@@ -24,7 +24,7 @@ You need an IPWho.org API key ([sign up at ipwho.org](https://www.ipwho.org)). E
 
 - IP geolocation is approximate, especially at city level. Many fields can be `null`; `region` and `city` often are.
 - `connection.connection_type` is `Cable/DSL`, `Cellular`, `Corporate`, `Satellite` or `null`. `Corporate` also covers offices, VPNs and cloud networks, so it does not single out hosting providers.
-- `security` is a basic signal: `isVpn` and `isTor` (true/false) and `isThreat` (`low`/`medium`/`high`). It does not rate how risky an address is.
+- `security` is a basic signal: `isVpn` and `isTor` (true/false) and a coarse `isThreat` level (`low`/`medium`/`high`).
 - Only JSON is returned. The API's XML and CSV formats aren't exposed.
 
 ## Local setup (npm package, runs on your machine)
@@ -108,11 +108,11 @@ claude mcp add --transport http ipwho https://mcp.ipwho.org/mcp --header "X-API-
 { "servers": { "ipwho": { "type": "http", "url": "https://mcp.ipwho.org/mcp", "headers": { "X-API-Key": "${input:ipwho-key}" } } } }
 ```
 
-In claude.ai and Claude Desktop, add it as a custom connector: on the Connectors page choose "Add custom connector", enter `https://mcp.ipwho.org/mcp`, set the sign-in method to "API key", paste your key and send it as "Authorization: Bearer". Claude connects to the hosted server from Anthropic's servers, so `lookup_me` isn't offered there either. In Claude Desktop you can also run the local package instead (see above).
+In claude.ai and Claude Desktop, add it as a custom connector: on the Connectors page choose "Add custom connector", enter `https://mcp.ipwho.org/mcp`, set the sign-in method to "API key", paste your key and send it as "Authorization: Bearer". This uses the hosted server, so `lookup_me` isn't offered. On Team and Enterprise plans an owner adds the connector under Organization settings → Connectors, and everyone who uses it shares the key that owner pasted, and its quota. In Claude Desktop you can also run the local package instead (see above).
 
 ## Your key
 
-- It's sent to `api.ipwho.org` only, in the `X-API-Key` header, and never in a URL.
+- This server sends it to `api.ipwho.org` only, in the `X-API-Key` header, and never in a URL.
 - It's never logged or echoed back in error messages.
 - The hosted server is stateless: it keeps no sessions and stores nothing. Each request carries its own key, which is used for that request only.
 - The hosted server logs one line per request for operations: the HTTP method, path, status, duration and the MCP method or tool name. It never logs headers, your key, the IP addresses you look up, or results. Cloudflare's automatic request logs are switched off.

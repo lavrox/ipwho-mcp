@@ -28,6 +28,10 @@ test("hosted: X-API-Key works; only lookup_ip and lookup_bulk are offered", asyn
   const client = await connect({ "X-API-Key": GOOD_KEY });
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(), ["lookup_bulk", "lookup_ip"]);
+  for (const t of tools) {
+    assert.match(t.title, /^IPWho\.org: /);
+    assert.doesNotMatch(`${t.title} ${t.description}`, /\bIPWho\b(?!\.org)/);
+  }
   const r = await client.callTool({ name: "lookup_ip", arguments: { ip: "8.8.8.8", get: "security" } });
   assert.ok(!r.isError);
   assert.equal(JSON.parse(r.content[0].text).data.security.isThreat, "low");

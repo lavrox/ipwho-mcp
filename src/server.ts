@@ -21,8 +21,8 @@ const FIELD_NOTES =
   "connection, security, userAgent. Many fields can be null (region and city often are). " +
   "connection.connection_type is one of Cable/DSL, Cellular, Corporate, Satellite, or null; Corporate also covers " +
   "offices, VPNs and cloud networks, so it does not single out hosting providers. " +
-  "security is a basic signal (isVpn and isTor are booleans; isThreat is a string: low, medium or high) and does not " +
-  "rate how risky an address is. " +
+  "security is a basic signal: isVpn and isTor are booleans, and isThreat is a coarse level given as a string " +
+  "(low, medium or high). " +
   "IP geolocation is approximate, especially at city level. Each call counts against the user's IPWho.org plan quota.";
 
 export function createServer(opts: CreateServerOptions): McpServer {

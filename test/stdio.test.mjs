@@ -34,11 +34,13 @@ test("local: lists lookup_ip, lookup_bulk, lookup_me with read-only annotations"
     assert.equal(t.annotations.readOnlyHint, true);
     assert.match(t.description, /IPWho\.org IP geolocation API's JSON/);
     assert.match(t.description, /security is a basic signal/);
-    assert.match(t.description, /does not rate how risky an address is/);
+    assert.match(t.description, /isThreat is a coarse level given as a string \(low, medium or high\)/);
     assert.match(t.description, /Cable\/DSL, Cellular, Corporate, Satellite/);
     assert.doesNotMatch(t.description, /\bIPWho\b(?!\.org)/);
     assert.match(t.title, /^IPWho\.org: /);
   }
+  assert.match(client.getInstructions(), /^IPWho\.org IP Geolocation API /);
+  assert.doesNotMatch(client.getInstructions(), /\bIPWho\b(?!\.org)/);
   await client.close();
 });
 
