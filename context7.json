@@ -1,0 +1,7 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "IPWho.org IP Geolocation API MCP Server",
+  "description": "MCP server for the IPWho.org IP geolocation API. Tools: lookup_ip (one IPv4 or IPv6 address, optional field filter), lookup_bulk (1 to 100 IPs in one call) and lookup_me (the public IP of the machine running the server; local only). Each returns the API's JSON response: location, timezone, currency, country flag, network (ASN and ISP) and basic VPN, Tor and threat-level signals. Runs hosted at https://mcp.ipwho.org/mcp (Streamable HTTP, API key in the X-API-Key header) or locally from npm.",
+  "excludeFolders": ["packages", "test"],
+  "excludeFiles": ["CONTRIBUTING.md"]
+}

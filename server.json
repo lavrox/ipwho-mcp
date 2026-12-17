@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lavrox/ipwho-mcp",
-  "title": "IPWho MCP Server",
-  "description": "IP geolocation for AI agents via the IPWho API: single, bulk and self IP lookups, local or hosted.",
+  "title": "IPWho.org IP Geolocation API MCP Server",
+  "description": "MCP server for the IPWho.org IP geolocation API: one IP or up to 100 per call, hosted or local.",
   "websiteUrl": "https://www.ipwho.org/docs/api/mcp-server",
   "repository": {
     "url": "https://github.com/lavrox/ipwho-mcp",
@@ -22,7 +22,7 @@
       "environmentVariables": [
         {
           "name": "IPWHO_API_KEY",
-          "description": "Your IPWho API key (free plan at https://www.ipwho.org/free-plan). Lookups count against the key's plan quota.",
+          "description": "Your IPWho.org API key (free plan at https://www.ipwho.org/free-plan). Lookups count against the key's plan quota.",
           "isRequired": true,
           "isSecret": true,
           "format": "string"
@@ -37,7 +37,7 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "Your IPWho API key. Authorization: Bearer <key> is also accepted. No key, no service.",
+          "description": "Your IPWho.org API key. Authorization: Bearer <key> is also accepted. No key, no service.",
           "isRequired": true,
           "isSecret": true
         }
