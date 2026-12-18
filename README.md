@@ -110,7 +110,7 @@ In claude.ai and Claude Desktop, add it as a custom connector: on the Connectors
 
 ## Other AI tools
 
-Each example below follows the tool's own MCP documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
+The Codex, Gemini CLI, Antigravity CLI and Grok Build commands below were run, and the config each one writes was checked; the xAI API example follows xAI's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
 
 ### OpenAI Codex (CLI and IDE extension)
 
