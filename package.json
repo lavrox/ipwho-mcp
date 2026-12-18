@@ -1,6 +1,6 @@
 {
   "name": "@ipwho/mcp-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for the IPWho.org IP geolocation API: look up IPs from Claude, Cursor, VS Code and other AI agents.",
   "license": "MIT",
   "type": "module",

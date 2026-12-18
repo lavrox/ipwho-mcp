@@ -7,7 +7,7 @@
  */
 
 export const DEFAULT_API_BASE = "https://api.ipwho.org";
-export const USER_AGENT = "ipwho-mcp/0.1.0 (+https://github.com/lavrox/ipwho-mcp)";
+export const USER_AGENT = "ipwho-mcp/0.1.1 (+https://github.com/lavrox/ipwho-mcp)";
 
 /** Max IPs per lookup_bulk call. A safety cap chosen by this server, not an API limit. */
 export const MAX_BULK_IPS = 100;
