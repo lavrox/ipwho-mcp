@@ -4,7 +4,7 @@ import { z } from "zod";
 import { IpwhoClient, MAX_BULK_IPS, type IpwhoClientOptions, type IpwhoResult } from "./ipwho.js";
 
 export const SERVER_NAME = "ipwho";
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.1.1";
 
 /** Attribution line appended to every successful result (the API JSON itself stays unchanged). */
 export const ATTRIBUTION = "Data source: IPWho.org (https://www.ipwho.org)";
