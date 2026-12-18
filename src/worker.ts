@@ -84,7 +84,7 @@ const handler = {
         version: SERVER_VERSION,
         mcp_endpoint: `${url.origin}${MCP_PATH}`,
         transport: "streamable-http",
-        auth: "Send your IPWho API key in the X-API-Key header or as Authorization: Bearer <key>.",
+        auth: "Send your IPWho.org API key in the X-API-Key header or as Authorization: Bearer <key>.",
         docs: "https://www.ipwho.org/docs/api/mcp-server",
         source: "https://github.com/lavrox/ipwho-mcp",
       });
@@ -103,7 +103,7 @@ const handler = {
 
     const apiKey = extractApiKey(request.headers);
     if (!apiKey) {
-      return json(401, rpcError(-32001, "IPWho API key required. Send it in the X-API-Key header or as Authorization: Bearer <key>."), {
+      return json(401, rpcError(-32001, "IPWho.org API key required. Send it in the X-API-Key header or as Authorization: Bearer <key>."), {
         "WWW-Authenticate": 'Bearer realm="ipwho"',
       });
     }

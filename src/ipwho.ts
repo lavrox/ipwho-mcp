@@ -90,7 +90,7 @@ export class IpwhoClient {
       });
     } catch (err) {
       const reason = err instanceof Error && err.name === "TimeoutError" ? "timed out" : "failed (network error)";
-      return { ok: false, status: 0, message: `The request to the IPWho API ${reason}. Try again shortly.` };
+      return { ok: false, status: 0, message: `The request to the IPWho.org API ${reason}. Try again shortly.` };
     }
 
     const text = await res.text();
@@ -113,16 +113,16 @@ function describeError(status: number, body: unknown): string {
     case 401:
     case 403:
       return code === "missing_api_key"
-        ? "No IPWho API key was sent. Set your key and try again."
-        : `IPWho rejected the API key${detail}. Check the key in your IPWho dashboard.`;
+        ? "No IPWho.org API key was sent. Set your key and try again."
+        : `IPWho.org rejected the API key${detail}. Check the key in your IPWho.org dashboard.`;
     case 404:
-      return `IPWho could not find that address or it is not a valid IP${detail}.`;
+      return `IPWho.org could not find that address or it is not a valid IP${detail}.`;
     case 429:
-      return `Your IPWho plan's rate limit or quota was reached${detail}. Wait, or upgrade the plan.`;
+      return `Your IPWho.org plan's rate limit or quota was reached${detail}. Wait, or upgrade the plan.`;
     default:
       return status >= 500
-        ? `The IPWho API returned a server error (HTTP ${status})${detail}. Try again shortly.`
-        : `The IPWho API returned HTTP ${status}${detail}.`;
+        ? `The IPWho.org API returned a server error (HTTP ${status})${detail}. Try again shortly.`
+        : `The IPWho.org API returned HTTP ${status}${detail}.`;
   }
 }
 

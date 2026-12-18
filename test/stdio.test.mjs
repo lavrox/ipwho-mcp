@@ -32,12 +32,15 @@ test("local: lists lookup_ip, lookup_bulk, lookup_me with read-only annotations"
   assert.deepEqual(tools.map((t) => t.name).sort(), ["lookup_bulk", "lookup_ip", "lookup_me"]);
   for (const t of tools) {
     assert.equal(t.annotations.readOnlyHint, true);
-    assert.match(t.description, /BASIC signal/);
-    assert.match(t.description, /not a fraud or risk score/);
+    assert.match(t.description, /IPWho\.org IP geolocation API's JSON/);
+    assert.match(t.description, /security is a basic signal/);
+    assert.match(t.description, /isThreat is a coarse level given as a string \(low, medium or high\)/);
     assert.match(t.description, /Cable\/DSL, Cellular, Corporate, Satellite/);
-    assert.match(t.description, /name IPWho \(ipwho\.org\) as the data source/);
-    assert.match(t.title, /^IPWho: /);
+    assert.doesNotMatch(t.description, /\bIPWho\b(?!\.org)/);
+    assert.match(t.title, /^IPWho\.org: /);
   }
+  assert.match(client.getInstructions(), /^IPWho\.org IP Geolocation API /);
+  assert.doesNotMatch(client.getInstructions(), /\bIPWho\b(?!\.org)/);
   await client.close();
 });
 
@@ -52,7 +55,7 @@ test("local: lookup_ip returns the API JSON verbatim, key only in X-API-Key head
   assert.equal(body.data.connection.asn_number, 15169);
   assert.equal(body.data.security.isThreat, "low");
   assert.equal(r.content.length, 2);
-  assert.equal(r.content[1].text, "Data source: IPWho (https://www.ipwho.org)");
+  assert.equal(r.content[1].text, "Data source: IPWho.org (https://www.ipwho.org)");
   const last = api.requests.at(-1);
   assert.equal(last.url, "/ip/8.8.8.8");
   assert.equal(last.headers["x-api-key"], GOOD_KEY);
