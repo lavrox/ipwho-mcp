@@ -1,6 +1,6 @@
 # IPWho.org IP Geolocation API MCP Server
 
-The official [MCP](https://modelcontextprotocol.io) server for the [IPWho.org](https://www.ipwho.org) IP geolocation API. It lets AI agents (Claude, Cursor, VS Code Copilot, OpenAI Codex, Gemini CLI, Grok Build and other MCP clients) look up an IP address: location, timezone, currency, network (ASN and ISP) and basic VPN, Tor and threat-level signals, for one IP or up to 100 IPs in one call.
+The official [MCP](https://modelcontextprotocol.io) server for the [IPWho.org](https://www.ipwho.org) IP geolocation API. It lets AI agents (Claude, Cursor, VS Code Copilot and other MCP clients) look up an IP address: location, timezone, currency, network (ASN and ISP) and basic VPN, Tor and threat-level signals, for one IP or up to 100 IPs in one call.
 
 > **Status: v0.1.0.** The hosted server at `mcp.ipwho.org` is live. The npm package `@ipwho/mcp-server` is published from this repository; `ipwho-mcp` is an alias that runs the same server. Setup guide with per-client tabs: [ipwho.org/docs/api/mcp-server](https://www.ipwho.org/docs/api/mcp-server).
 
@@ -110,7 +110,7 @@ In claude.ai and Claude Desktop, add it as a custom connector: on the Connectors
 
 ## Other AI tools
 
-Each example below follows the tool's own MCP documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered.
+Each example below follows the tool's own MCP documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
 
 ### OpenAI Codex (CLI and IDE extension)
 
@@ -120,15 +120,17 @@ Both commands write to `~/.codex/config.toml`.
 # Local
 codex mcp add ipwho --env IPWHO_API_KEY=YOUR_KEY -- npx -y @ipwho/mcp-server
 
-# Hosted: Codex sends the value of the IPWHO_API_KEY environment variable as
-# "Authorization: Bearer", so set it in the shell you start Codex from
+# Hosted: Codex sends the IPWHO_API_KEY environment variable as "Authorization: Bearer",
+# so it must be set wherever Codex starts (for example in your shell profile)
 export IPWHO_API_KEY=YOUR_KEY
 codex mcp add ipwho --url https://mcp.ipwho.org/mcp --bearer-token-env-var IPWHO_API_KEY
 ```
 
 ### Gemini CLI
 
-Local, in `~/.gemini/settings.json`:
+On free and Google One accounts, Google has replaced Gemini CLI with Antigravity CLI (below).
+
+Local, add to `~/.gemini/settings.json`:
 
 ```json
 {
@@ -162,7 +164,7 @@ agy mcp add --type http -H "X-API-Key: YOUR_KEY" ipwho https://mcp.ipwho.org/mcp
 
 ### Grok Build (xAI's `grok` CLI)
 
-Local, in `~/.grok/config.toml`:
+Local, add to `~/.grok/config.toml`:
 
 ```toml
 [mcp_servers.ipwho]
@@ -192,8 +194,8 @@ Add the hosted server to the `tools` array of a request. xAI's servers call `mcp
 
 ### ChatGPT and the grok.com app
 
-- **ChatGPT:** custom MCP connectors sign in with OAuth or no sign-in, and OpenAI's documentation says ChatGPT can't present custom API keys. This server needs a key on every request, so it can't be added to ChatGPT at present. From OpenAI, use Codex (above).
-- **grok.com:** xAI's documentation says a custom connector can ask for an API key but doesn't say how the key is sent, so it isn't covered here. Grok Build and the xAI API (above) send the key in a header.
+- **ChatGPT:** custom MCP connectors sign in with OAuth or no sign-in, and OpenAI's documentation says ChatGPT can't present custom API keys. This server needs a key on every request, so it can't be used from ChatGPT at present. From OpenAI, use Codex (above).
+- **grok.com:** xAI's documentation mentions API-key sign-in for custom connectors but not how the key is sent, so it isn't covered here. Grok Build and the xAI API (above) send the key in a header.
 
 ## Where to find it
 
