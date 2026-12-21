@@ -110,7 +110,7 @@ In claude.ai and Claude Desktop, add it as a custom connector: on the Connectors
 
 ## Other AI tools
 
-The Codex, Gemini CLI, Antigravity CLI and Grok Build commands below were run, and the config each one writes was checked; the xAI API example follows xAI's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
+The Codex, Gemini CLI, Antigravity CLI and Grok Build commands below were run, and the config each one writes was checked; the xAI API example and the Kiro link follow each vendor's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
 
 ### OpenAI Codex (CLI and IDE extension)
 
@@ -192,6 +192,25 @@ Add the hosted server to the `tools` array of a request. xAI's servers call `mcp
 }
 ```
 
+### Kiro (Amazon)
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=ipwho&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.ipwho.org%2Fmcp%22%2C%22headers%22%3A%7B%22X-API-Key%22%3A%22%24%7BIPWHO_API_KEY%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+The button adds the hosted server to Kiro. It reads your key from the `IPWHO_API_KEY` environment variable instead of putting it in the link, so set that variable where Kiro starts (for example in your shell profile) before you click. Kiro asks you to approve the variable the first time; you can also add it under "Mcp Approved Env Vars" in Kiro's settings.
+
+To add it by hand, put this in `~/.kiro/settings/mcp.json` (all projects) or `.kiro/settings/mcp.json` (one project):
+
+```json
+{
+  "mcpServers": {
+    "ipwho": {
+      "url": "https://mcp.ipwho.org/mcp",
+      "headers": { "X-API-Key": "${IPWHO_API_KEY}" }
+    }
+  }
+}
+```
+
 ### ChatGPT and the grok.com app
 
 - **ChatGPT:** custom MCP connectors sign in with OAuth or no sign-in, and OpenAI's documentation says ChatGPT can't present custom API keys. This server needs a key on every request, so it can't be used from ChatGPT at present. From OpenAI, use Codex (above).
@@ -209,6 +228,11 @@ Add the hosted server to the `tools` array of a request. xAI's servers call `mcp
 - It's never logged or echoed back in error messages.
 - The hosted server is stateless: it keeps no sessions and stores nothing. Each request carries its own key, which is used for that request only.
 - The hosted server logs one line per request for operations: the HTTP method, path, status, duration and the MCP method or tool name. It never logs headers, your key, the IP addresses you look up, or results. Cloudflare's automatic request logs are switched off.
+
+## Privacy and support
+
+- Privacy policy: [ipwho.org/legal/privacy-policy](https://www.ipwho.org/legal/privacy-policy)
+- Support: [ipwho.org/contact](https://www.ipwho.org/contact). For bugs in this server, open an [issue](https://github.com/lavrox/ipwho-mcp/issues).
 
 ## Contributing
 
