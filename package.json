@@ -10,6 +10,8 @@
   },
   "main": "dist/server.js",
   "files": [
+    "dist/bulk.js",
+    "dist/bulk.d.ts",
     "dist/ipwho.js",
     "dist/ipwho.d.ts",
     "dist/server.js",
@@ -22,10 +24,10 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
     "prepublishOnly": "npm run typecheck && npm run build",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
-    "test": "npm run build && node --test test/*.test.mjs",
+    "test": "npm run build && node --import ./test/support/register-stubs.mjs --test test/*.test.mjs",
     "test:workerd": "npm run build && node test/workerd-smoke.mjs",
     "test:live": "npm run build && node test/live.mjs"
   },
@@ -47,6 +49,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.5.0",
     "@cloudflare/workers-types": "^5.20261123.1",
     "@types/node": "^22.20.5",
     "typescript": "^7.0.2",

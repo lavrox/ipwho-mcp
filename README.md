@@ -11,12 +11,14 @@ You need an IPWho.org API key ([sign up at ipwho.org](https://www.ipwho.org)). E
 | Tool | What it does | Local | Hosted |
 |---|---|:-:|:-:|
 | `lookup_ip` | One IPv4 or IPv6 address. Optional `get` field filter, e.g. `geoLocation,security`. | ✅ | ✅ |
-| `lookup_bulk` | 1–100 addresses in one call. Results are in `data.responseArray`. | ✅ | ✅ |
+| `lookup_bulk` | 1–100 addresses in one call. Results are in `data.responseArray`. Optional `get` keeps only some objects or fields; replies are compact by default (see below). | ✅ | ✅ |
 | `lookup_me` | The public IP of the machine running the server. | ✅ | — |
 
 `lookup_me` isn't offered on the hosted server: there it would look up Cloudflare's IP, not yours.
 
 **What you get back:** two parts. First, the API's JSON, unchanged: `{ "success": true, "data": { … } }`, with the objects `geoLocation`, `timezone`, `flag`, `currency`, `connection`, `security` and `userAgent`. Field names keep their exact wire casing (`postal_Code`, `flag_Icon`, `asn_number`). See the [API docs](https://www.ipwho.org/docs). Second, a one-line attribution: `Data source: IPWho.org (https://www.ipwho.org)`.
+
+**Compact bulk replies:** the API's `userAgent` object describes the request, not the IP, so `lookup_bulk` leaves it out unless you name it in `get`. With more than 25 addresses and no `get`, each result carries `geoLocation`, `connection` and `security` only, and a one-line note says so. Ask for other objects or single fields with `get`, for example `"timezone,currency"` or `"countryCode,asn_number"`. In a test with 100 addresses this cut one reply from 108,419 to 54,610 characters (about half), and `get: "countryCode,asn_number,isp"` to 12,950. `lookup_ip` replies are unchanged.
 
 **Honest limits** (the tool descriptions tell the agent these too):
 
@@ -89,7 +91,23 @@ Settings → Developer → Edit Config (`claude_desktop_config.json`):
 
 ## Hosted setup (`https://mcp.ipwho.org/mcp`)
 
-The hosted server uses Streamable HTTP. Send your key in a header on every request, either `X-API-Key: YOUR_KEY` or `Authorization: Bearer YOUR_KEY`. Without a key it returns `401`. A key in the URL is refused.
+The hosted server uses Streamable HTTP. There are two ways to sign in:
+
+1. **OAuth** (Claude, ChatGPT and other clients that support it): you are asked for your IPWho.org API key once, on a page at `mcp.ipwho.org`, and the client then holds an access token instead of your key. See [Connect with OAuth](#connect-with-oauth-claude-and-chatgpt).
+2. **A key in a header** (Claude Code, Cursor, VS Code and other clients that let you set headers): send `X-API-Key: YOUR_KEY` or `Authorization: Bearer YOUR_KEY` on every request. A key in the URL is refused.
+
+Without either it returns `401`.
+
+### Connect with OAuth (Claude and ChatGPT)
+
+The connector URL is `https://mcp.ipwho.org/mcp`. Leave any "client ID" or "client secret" boxes empty: the client registers itself.
+
+- **Claude (claude.ai, Claude Desktop, mobile):** open [Customize > Connectors](https://claude.ai/customize/connectors), choose **Add** > **Add custom connector**, enter the URL, and keep the sign-in option marked **Detected** (OAuth). Click **Connect**. A page on `mcp.ipwho.org` asks for your IPWho.org API key; paste it and press **Connect**. On Team and Enterprise plans an Owner adds the connector under Organization settings > Connectors, and each member then connects with their own key.
+- **Claude Code:** `claude mcp add --transport http ipwho https://mcp.ipwho.org/mcp`, then run `/mcp` inside Claude Code and choose **Authenticate** for `ipwho`.
+- **ChatGPT:** open [ChatGPT Plugins](https://chatgpt.com/plugins), choose the plus button > **Add custom MCP server**, enter the URL and select OAuth as the authentication. Your plan or workspace policy decides whether custom servers are allowed. Follow OpenAI's [connect and test guide](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt) if the menus have moved.
+- **Any other client that supports MCP OAuth:** point it at the URL. Discovery is at `https://mcp.ipwho.org/.well-known/oauth-protected-resource/mcp`; registration is dynamic (RFC 7591) and PKCE (S256) is required.
+
+How it works: the client registers itself, sends you to `https://mcp.ipwho.org/authorize`, and you paste your key there. The server checks it once with the IPWho.org API (`GET /me`, which counts as one request), stores it encrypted, and gives the client an access token (1 hour, refreshed automatically). Lookups then run with your key and count against your plan. If the key is wrong, the page says so and you can try again; Cancel sends you back to the client without connecting.
 
 ```bash
 # Claude Code
@@ -106,7 +124,7 @@ claude mcp add --transport http ipwho https://mcp.ipwho.org/mcp --header "X-API-
 { "servers": { "ipwho": { "type": "http", "url": "https://mcp.ipwho.org/mcp", "headers": { "X-API-Key": "${input:ipwho-key}" } } } }
 ```
 
-In claude.ai and Claude Desktop, add it as a custom connector: on the Connectors page choose "Add custom connector", enter `https://mcp.ipwho.org/mcp`, set the sign-in method to "API key", paste your key and send it as "Authorization: Bearer". This uses the hosted server, so `lookup_me` isn't offered. On Team and Enterprise plans an owner adds the connector under Organization settings → Connectors, and everyone who uses it shares the key that owner pasted, and its quota. In Claude Desktop you can also run the local package instead (see above).
+In claude.ai and Claude Desktop you can also skip OAuth and add the connector with a pasted key: on the Connectors page choose "Add custom connector", enter `https://mcp.ipwho.org/mcp`, set the sign-in method to "API key", paste your key and send it as "Authorization: Bearer". This uses the hosted server, so `lookup_me` isn't offered. On Team and Enterprise plans an owner adds the connector under Organization settings → Connectors, and everyone who uses it shares the key that owner pasted, and its quota (with OAuth each member enters their own key). In Claude Desktop you can also run the local package instead (see above).
 
 ## Other AI tools
 
@@ -213,7 +231,7 @@ To add it by hand, put this in `~/.kiro/settings/mcp.json` (all projects) or `.k
 
 ### ChatGPT and the grok.com app
 
-- **ChatGPT:** custom MCP connectors sign in with OAuth or no sign-in, and OpenAI's documentation says ChatGPT can't present custom API keys. This server needs a key on every request, so it can't be used from ChatGPT at present. From OpenAI, use Codex (above).
+- **ChatGPT:** it can't send an API key, so use [OAuth](#connect-with-oauth-claude-and-chatgpt) (above) with the hosted server. You can also use Codex (above).
 - **grok.com:** xAI's documentation mentions API-key sign-in for custom connectors but not how the key is sent, so it isn't covered here. Grok Build and the xAI API (above) send the key in a header.
 
 ## Where to find it
@@ -226,13 +244,28 @@ To add it by hand, put this in `~/.kiro/settings/mcp.json` (all projects) or `.k
 
 - This server sends it to `api.ipwho.org` only, in the `X-API-Key` header, and never in a URL.
 - It's never logged or echoed back in error messages.
-- The hosted server is stateless: it keeps no sessions and stores nothing. Each request carries its own key, which is used for that request only.
-- The hosted server logs one line per request for operations: the HTTP method, path, status, duration and the MCP method or tool name. It never logs headers, your key, the IP addresses you look up, or results. Cloudflare's automatic request logs are switched off.
+- **Key in a header:** the hosted server keeps no sessions and stores nothing. Each request carries its own key, which is used for that request only.
+- **OAuth:** the key you paste on the sign-in page is checked with the IPWho.org API, then stored in Cloudflare Workers KV inside your connection's record, encrypted with a key that only your access and refresh tokens can unwrap (Cloudflare's [workers-oauth-provider](https://github.com/cloudflare/workers-oauth-provider)). Tokens, codes and client secrets are stored only as hashes. The stored key is used only to run your lookups, and is deleted when the connection expires: 30 days after it was last used. To remove it sooner, email support (below). If the key stops being valid, lookups fail until you reconnect with a current key.
+- The hosted server logs one line per request for operations: the HTTP method, path, status, duration and the MCP method or tool name. It never logs headers, your key, tokens, form fields, the IP addresses you look up, or results. Cloudflare's automatic request logs are switched off.
+
+## Troubleshooting
+
+- **"Couldn't reach the MCP server" or the connector won't add:** the URL must be exactly `https://mcp.ipwho.org/mcp` (with `/mcp`). Check https://mcp.ipwho.org in a browser: it should show a short JSON description. If you run a firewall, allow your client's outbound requests to `mcp.ipwho.org` on port 443.
+- **The sign-in page says "did not accept that key":** copy the key again from your IPWho.org account (no spaces) and retry. Keys from other services don't work.
+- **The sign-in page says the plan's request limit was reached:** the check costs one request, so a key whose daily or monthly limit is used up can't connect until the limit resets.
+- **"This sign-in link can't be used":** the page expired (10 minutes), was already used, or was opened in a different browser from the one that started it. Go back to the client and press Connect again.
+- **Tools say "IPWho.org rejected the API key" after it worked before:** the key was changed or revoked. Disconnect the connector and connect it again to enter the current key.
+- **"Your IPWho.org plan's rate limit or quota was reached":** wait for the limit to reset or upgrade the plan. Every lookup counts, bulk lookups count once per IP.
+- **Replies are missing fields in a bulk lookup:** that's intentional for large or default requests; see "Compact bulk replies" above and use `get`.
+- **A header-based setup returns `401`:** the key header is missing or the client isn't sending it. `X-API-Key: YOUR_KEY` and `Authorization: Bearer YOUR_KEY` are both accepted; a key in the URL is refused.
+- **Tools don't appear in ChatGPT or Claude after connecting:** remove the connector and add it again, then start a new conversation.
+
+Still stuck? See Support below and include the time of the problem and which client you used. Never send your key.
 
 ## Privacy and support
 
 - Privacy policy: [ipwho.org/legal/privacy-policy](https://www.ipwho.org/legal/privacy-policy)
-- Support: [ipwho.org/contact](https://www.ipwho.org/contact). For bugs in this server, open an [issue](https://github.com/lavrox/ipwho-mcp/issues).
+- Support: [ipwho.org/contact](https://www.ipwho.org/contact) or info+support@lavrox.com. Security issues: security@lavrox.com. For bugs in this server, open an [issue](https://github.com/lavrox/ipwho-mcp/issues).
 
 ## Contributing
 

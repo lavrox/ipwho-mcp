@@ -1,7 +1,8 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
-import { IpwhoClient, MAX_BULK_IPS, type IpwhoClientOptions, type IpwhoResult } from "./ipwho.js";
+import { IpwhoClient, MAX_BULK_IPS, BAD_GET_MESSAGE, isValidGet, type IpwhoClientOptions, type IpwhoResult } from "./ipwho.js";
+import { BULK_DEFAULT_OBJECTS, BULK_FULL_MAX, shapeBulk } from "./bulk.js";
 
 export const SERVER_NAME = "ipwho";
 export const SERVER_VERSION = "0.1.1";
@@ -64,17 +65,32 @@ export function createServer(opts: CreateServerOptions): McpServer {
       title: "IPWho.org: Look up many IP addresses",
       description:
         `Look up 1 to ${MAX_BULK_IPS} IPv4 or IPv6 addresses in one request. Results are in data.responseArray. ` +
-        "No field filter is available for bulk lookups. Each IP counts against the user's plan quota. " + FIELD_NOTES,
+        `Replies stay compact: userAgent (it describes the request, not the IP) is left out, and with more than ${BULK_FULL_MAX} addresses only ` +
+        `${BULK_DEFAULT_OBJECTS.join(", ")} are returned. Use "get" to choose objects or fields. ` +
+        "Each IP counts against the user's plan quota. " + FIELD_NOTES,
       inputSchema: {
         ips: z
           .array(z.string().trim().min(2).max(64))
           .min(1)
           .max(MAX_BULK_IPS)
           .describe(`The IP addresses to look up (max ${MAX_BULK_IPS}).`),
+        get: z
+          .string()
+          .trim()
+          .max(300)
+          .optional()
+          .describe('Optional comma-separated objects or fields to keep in each result, e.g. "geoLocation,timezone" or "countryCode,asn_number". Omit for the default set.'),
       },
       annotations: { readOnlyHint: true, openWorldHint: true, idempotentHint: true },
     },
-    async ({ ips }) => toToolResult(await client.lookupBulk(ips)),
+    async ({ ips, get }) => {
+      if (get && !isValidGet(get)) return toToolResult({ ok: false, status: 400, message: BAD_GET_MESSAGE });
+      const result = await client.lookupBulk(ips);
+      if (!result.ok) return toToolResult(result);
+      const shaped = shapeBulk(result.body, ips.length, get || undefined);
+      if (!shaped.ok) return toToolResult({ ok: false, status: 400, message: shaped.message });
+      return toToolResult({ ok: true, status: result.status, body: shaped.body }, shaped.note);
+    },
   );
 
   if (opts.includeLookupMe) {
@@ -95,12 +111,13 @@ export function createServer(opts: CreateServerOptions): McpServer {
   return server;
 }
 
-function toToolResult(result: IpwhoResult): CallToolResult {
+function toToolResult(result: IpwhoResult, note?: string): CallToolResult {
   if (!result.ok) return { isError: true, content: [{ type: "text", text: result.message }] };
   const text = typeof result.body === "string" ? result.body : JSON.stringify(result.body);
   return {
     content: [
       { type: "text", text },
+      ...(note ? [{ type: "text" as const, text: note }] : []),
       { type: "text", text: ATTRIBUTION },
     ],
   };

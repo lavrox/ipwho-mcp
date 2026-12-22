@@ -11,5 +11,5 @@
     "lib": ["ES2022", "DOM"],
     "types": ["node"]
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/bulk.ts", "src/ipwho.ts", "src/server.ts", "src/stdio.ts"]
 }

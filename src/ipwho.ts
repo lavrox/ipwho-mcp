@@ -30,11 +30,21 @@ export function isIpAddress(value: string): boolean {
 /** Field filter for ?get=: comma-separated field or object names, e.g. "geoLocation,security". */
 const GET_FILTER = /^[A-Za-z_]+(,[A-Za-z_]+)*$/;
 
+/** True for a well-formed `get` value. */
+export function isValidGet(get: string): boolean {
+  return GET_FILTER.test(get);
+}
+
+/** Error text for a malformed `get` value, shared by lookup_ip and lookup_bulk. */
+export const BAD_GET_MESSAGE = '"get" must be comma-separated field or object names, e.g. "geoLocation,security".';
+
 export interface IpwhoClientOptions {
   apiKey: string;
   apiBase?: string;
   fetch?: typeof fetch;
   timeoutMs?: number;
+  /** What to tell the user when the API rejects the key. Defaults to "check the key in your dashboard". */
+  rejectedKeyHelp?: string;
 }
 
 export type IpwhoResult =
@@ -46,6 +56,7 @@ export class IpwhoClient {
   private readonly apiBase: string;
   private readonly fetchImpl: typeof fetch;
   private readonly timeoutMs: number;
+  private readonly rejectedKeyHelp: string;
 
   constructor(opts: IpwhoClientOptions) {
     this.apiKey = opts.apiKey;
@@ -53,13 +64,12 @@ export class IpwhoClient {
     // Wrap the global fetch: calling it as a method of this class throws "Illegal invocation" on Workers.
     this.fetchImpl = opts.fetch ?? ((input, init) => fetch(input, init));
     this.timeoutMs = opts.timeoutMs ?? 15_000;
+    this.rejectedKeyHelp = opts.rejectedKeyHelp ?? DEFAULT_REJECTED_KEY_HELP;
   }
 
   lookupIp(ip: string, get?: string): Promise<IpwhoResult> {
     if (!isIpAddress(ip)) return Promise.resolve(invalid(`"${clip(ip)}" is not a valid IPv4 or IPv6 address.`));
-    if (get !== undefined && get !== "" && !GET_FILTER.test(get)) {
-      return Promise.resolve(invalid('"get" must be comma-separated field or object names, e.g. "geoLocation,security".'));
-    }
+    if (get !== undefined && get !== "" && !isValidGet(get)) return Promise.resolve(invalid(BAD_GET_MESSAGE));
     const qs = get ? `?get=${encodeURIComponent(get)}` : "";
     return this.request(`/ip/${encodeURIComponent(ip)}${qs}`);
   }
@@ -102,11 +112,13 @@ export class IpwhoClient {
     }
 
     if (res.ok && !(isObject(body) && body.success === false)) return { ok: true, status: res.status, body };
-    return { ok: false, status: res.status, message: describeError(res.status, body) };
+    return { ok: false, status: res.status, message: describeError(res.status, body, this.rejectedKeyHelp) };
   }
 }
 
-function describeError(status: number, body: unknown): string {
+const DEFAULT_REJECTED_KEY_HELP = "Check the key in your IPWho.org dashboard.";
+
+function describeError(status: number, body: unknown, rejectedKeyHelp: string): string {
   const code = isObject(body) ? String(body.error ?? body.message ?? "") : "";
   const detail = code ? ` (${clip(code)})` : "";
   switch (status) {
@@ -114,7 +126,7 @@ function describeError(status: number, body: unknown): string {
     case 403:
       return code === "missing_api_key"
         ? "No IPWho.org API key was sent. Set your key and try again."
-        : `IPWho.org rejected the API key${detail}. Check the key in your IPWho.org dashboard.`;
+        : `IPWho.org rejected the API key${detail}. ${rejectedKeyHelp}`;
     case 404:
       return `IPWho.org could not find that address or it is not a valid IP${detail}.`;
     case 429:
