@@ -1,0 +1,13 @@
+// LOCAL ONLY (npm run test:workerd, manual MCP Inspector runs): the production config without the
+// mcp.ipwho.org custom-domain route. With that route, `wrangler dev` rewrites every request's host to
+// mcp.ipwho.org, so OAuth (which binds tokens to the server's own URL) could not be tried on 127.0.0.1.
+// Never deployed: CI deploys ./wrangler.jsonc only.
+{
+  "name": "ipwho-mcp-local-dev",
+  "main": "../src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  // Simulated by `wrangler dev --local`; the id is only a local label.
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "local-dev-oauth-kv" }]
+}

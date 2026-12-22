@@ -17,7 +17,13 @@
     "head_sampling_rate": 1,
     "logs": { "invocation_logs": false }
   },
+  // OAuth state (LDIST-108): registered clients, grants and tokens, in Workers KV. No "id" on purpose:
+  // wrangler creates the namespace on the first deploy (automatic provisioning; the deploy token then
+  // needs Account > Workers KV Storage > Edit). To use a namespace made by hand instead, add its "id".
+  // A user's IPWho key is stored only inside a grant, encrypted by the OAuth provider, and is deleted
+  // by KV expiry 30 days after the connection was last used.
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
   // Custom domain: needs the deploy token to have Zone > Workers Routes > Edit on ipwho.org.
   "routes": [{ "pattern": "mcp.ipwho.org", "custom_domain": true }]
-  // No secrets: each user's own IPWho key arrives per request in a header.
+  // No secrets: a user's own IPWho key arrives per request in a header, or was pasted once on the OAuth sign-in page.
 }

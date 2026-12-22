@@ -54,3 +54,7 @@ jobs:
           echo "GET / -> $code"; [ "$code" = 200 ]
           code=$(curl -s -o /dev/null -w '%{http_code}' -A "$UA" -X POST -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{}' https://mcp.ipwho.org/mcp)
           echo "POST /mcp without a key -> $code (expect 401)"; [ "$code" = 401 ]
+          code=$(curl -s -o /dev/null -w '%{http_code}' -A "$UA" https://mcp.ipwho.org/.well-known/oauth-protected-resource/mcp)
+          echo "GET OAuth protected-resource metadata -> $code (expect 200)"; [ "$code" = 200 ]
+          code=$(curl -s -o /dev/null -w '%{http_code}' -A "$UA" https://mcp.ipwho.org/.well-known/oauth-authorization-server)
+          echo "GET OAuth authorization-server metadata -> $code (expect 200)"; [ "$code" = 200 ]

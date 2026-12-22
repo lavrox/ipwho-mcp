@@ -1,9 +1,9 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "noEmit": true,
+    "declaration": false,
     "lib": ["ES2022"],
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["src/worker.ts", "src/server.ts", "src/ipwho.ts"]
+  "include": ["src/worker.ts", "src/http.ts", "src/oauth.ts", "src/consent-page.ts", "src/bulk.ts", "src/server.ts", "src/ipwho.ts"]
 }
