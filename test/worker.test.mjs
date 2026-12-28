@@ -6,13 +6,15 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import worker from "../dist/worker.js";
 import { startMockApi, GOOD_KEY } from "./mock-api.mjs";
+import { MemoryKV } from "./support/memory-kv.mjs";
 
 let api, env;
-before(async () => { api = await startMockApi(); env = { IPWHO_API_BASE: api.base }; });
+before(async () => { api = await startMockApi(); env = { IPWHO_API_BASE: api.base, OAUTH_KV: new MemoryKV() }; });
 after(async () => { await api.close(); });
 
 const ORIGIN = "https://mcp.ipwho.org";
-const workerFetch = (input, init) => worker.fetch(new Request(input, init), env);
+const ctx = { waitUntil() {}, passThroughOnException() {} };
+const workerFetch = (input, init) => worker.fetch(new Request(input, init), env, ctx);
 
 async function connect(headers) {
   const transport = new StreamableHTTPClientTransport(new URL(`${ORIGIN}/mcp`), {
@@ -67,7 +69,10 @@ test("hosted: no key -> 401 before any MCP handling, no upstream call", async ()
   });
   assert.equal(res.status, 401);
   assert.match(res.headers.get("www-authenticate"), /Bearer/);
-  assert.match((await res.json()).error.message, /API key required/);
+  assert.match(res.headers.get("www-authenticate"), /resource_metadata="https:\/\/mcp\.ipwho\.org\/\.well-known\/oauth-protected-resource\/mcp"/);
+  const message = (await res.json()).error.message;
+  assert.match(message, /Sign-in required/);
+  assert.match(message, /X-API-Key/, "the API-key route is still explained");
   assert.equal(api.requests.length, n);
   await assert.rejects(connect({}));
 });
