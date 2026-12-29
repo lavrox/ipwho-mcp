@@ -1,0 +1,40 @@
+{
+  "name": "ipwho",
+  "displayName": "IPWho.org IP Geolocation API",
+  "description": "Official MCP server for the IPWho.org IP geolocation API: look up one IP address or up to 100 in one call.",
+  "version": "0.1.1",
+  "author": {
+    "name": "IPWho.org"
+  },
+  "publisher": "IPWho.org",
+  "homepage": "https://www.ipwho.org/docs/api/mcp-server",
+  "repository": "https://github.com/lavrox/ipwho-mcp",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "ip-geolocation",
+    "ip-lookup",
+    "geolocation",
+    "mcp"
+  ],
+  "category": "integrations",
+  "tags": [
+    "ip-geolocation",
+    "ip-lookup",
+    "geolocation",
+    "mcp"
+  ],
+  "mcpServers": "./mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "IPWHO_API_KEY": {
+        "type": "string",
+        "description": "Your IPWho.org API key. A free plan key works (https://www.ipwho.org/free-plan)."
+      }
+    },
+    "required": [
+      "IPWHO_API_KEY"
+    ]
+  }
+}
