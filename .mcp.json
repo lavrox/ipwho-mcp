@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "ipwho": {
+      "type": "http",
       "url": "https://mcp.ipwho.org/mcp",
       "headers": {
         "X-API-Key": "${env:IPWHO_API_KEY}"
