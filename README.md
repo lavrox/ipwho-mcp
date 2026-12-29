@@ -229,6 +229,43 @@ To add it by hand, put this in `~/.kiro/settings/mcp.json` (all projects) or `.k
 }
 ```
 
+### Zed
+
+Add the hosted server to Zed's `settings.json` (open it with `zed: open settings`). The `headers` entry sends your key on every request:
+
+```json
+{
+  "context_servers": {
+    "ipwho": {
+      "url": "https://mcp.ipwho.org/mcp",
+      "headers": { "X-API-Key": "YOUR_KEY" }
+    }
+  }
+}
+```
+
+You can also use Settings > AI > MCP Servers > Add Server > Add Remote Server. Zed lists the server's tools in the Agent panel once it connects. Zed's own extension list no longer takes new MCP servers (it points to the official MCP registry, where this server is listed), so this settings entry is the way to add it. If you leave out `headers`, Zed's documentation says it starts the standard MCP sign-in flow; this server supports that sign-in (see [Connect with OAuth](#connect-with-oauth-claude-and-chatgpt)), but it has not been tried in Zed.
+
+### goose
+
+[Install in goose Desktop](goose://extension?type=streamable_http&url=https%3A%2F%2Fmcp.ipwho.org%2Fmcp&id=ipwho&name=IPWho.org&description=IP%20geolocation%3A%20location%20and%20network%20data%20for%20an%20IP%20address&header=X-API-Key%3DYOUR_KEY)
+
+The link adds the hosted server with a placeholder key (GitHub may not make a `goose://` link clickable; paste it into your browser's address bar instead); replace `YOUR_KEY` with yours in the extension's request headers. Or add it by hand to `~/.config/goose/config.yaml`:
+
+```yaml
+extensions:
+  ipwho:
+    name: IPWho.org
+    type: streamable_http
+    uri: https://mcp.ipwho.org/mcp
+    headers:
+      X-API-Key: YOUR_KEY
+    enabled: true
+    timeout: 300
+```
+
+Both snippets follow the Zed and goose documentation; they have not been run inside those apps. The server itself was checked with the same URL and header: it answers the MCP handshake and lists its tools, and without the header it returns `401`.
+
 ### ChatGPT and the grok.com app
 
 - **ChatGPT:** it can't send an API key, so use [OAuth](#connect-with-oauth-claude-and-chatgpt) (above) with the hosted server. You can also use Codex (above).
