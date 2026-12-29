@@ -1,0 +1,21 @@
+{
+  "name": "ipwho",
+  "version": "0.1.1",
+  "description": "Official MCP server for the IPWho.org IP geolocation API: look up one IP address or up to 100 in one call.",
+  "mcpServers": {
+    "ipwho": {
+      "httpUrl": "https://mcp.ipwho.org/mcp",
+      "headers": {
+        "X-API-Key": "$IPWHO_API_KEY"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "IPWho.org API key",
+      "description": "Your IPWho.org API key. A free plan key works (https://www.ipwho.org/free-plan).",
+      "envVar": "IPWHO_API_KEY",
+      "sensitive": true
+    }
+  ]
+}

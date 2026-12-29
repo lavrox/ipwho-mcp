@@ -1,0 +1,24 @@
+{
+  "name": "ipwho",
+  "description": "Official MCP server for the IPWho.org IP geolocation API: look up one IP address or up to 100 in one call.",
+  "owner": {
+    "name": "IPWho.org",
+    "url": "https://www.ipwho.org"
+  },
+  "plugins": [
+    {
+      "name": "ipwho",
+      "source": "./",
+      "description": "Official MCP server for the IPWho.org IP geolocation API: look up one IP address or up to 100 in one call.",
+      "version": "0.1.1",
+      "homepage": "https://www.ipwho.org/docs/api/mcp-server",
+      "license": "MIT",
+      "keywords": [
+        "ip-geolocation",
+        "ip-lookup",
+        "geolocation",
+        "mcp"
+      ]
+    }
+  ]
+}
