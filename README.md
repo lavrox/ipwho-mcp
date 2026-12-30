@@ -271,10 +271,10 @@ You can also use Settings > AI > MCP Servers > Add Server > Add Remote Server. Z
 Open this address in your browser to add the hosted server in goose Desktop:
 
 ```
-goose://extension?type=streamable_http&url=https%3A%2F%2Fmcp.ipwho.org%2Fmcp&id=ipwho&name=IPWho.org&description=IP%20geolocation%3A%20location%20and%20network%20data%20for%20an%20IP%20address&header=X-API-Key%3DYOUR_KEY
+goose://extension?type=streamable_http&url=https%3A%2F%2Fmcp.ipwho.org%2Fmcp&id=ipwho&name=IPWho.org&description=IP%20geolocation%3A%20location%20and%20network%20data%20for%20an%20IP%20address
 ```
 
-It carries a placeholder key: replace `YOUR_KEY` with yours in the extension's request headers. Or add it by hand to `~/.config/goose/config.yaml`:
+Then add a request header named `X-API-Key` with your key in the extension's settings. Or add it by hand to `~/.config/goose/config.yaml`:
 
 ```yaml
 extensions:
