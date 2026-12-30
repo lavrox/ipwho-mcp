@@ -136,7 +136,7 @@ In claude.ai and Claude Desktop you can also skip OAuth and add the connector wi
 
 ## Other AI tools
 
-The Codex, Gemini CLI, Antigravity CLI and Grok Build commands below were run, and the config each one writes was checked; the xAI API example and the Kiro link follow each vendor's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
+The `mcp add` commands for Codex, Gemini CLI, Antigravity CLI and Grok Build below were run, and the config each one writes was checked; the xAI API example and the Kiro link follow each vendor's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
 
 ### OpenAI Codex (CLI and IDE extension)
 
@@ -182,12 +182,6 @@ Or install it as an extension (hosted server; it asks for your key and keeps it 
 gemini extensions install https://github.com/lavrox/ipwho-mcp
 ```
 
-**Antigravity** (plugin; it asks for your key in its setup dialog):
-
-```bash
-agy plugin install https://github.com/lavrox/ipwho-mcp
-```
-
 ### Antigravity CLI (Google)
 
 Both commands write to `~/.gemini/config/mcp_config.json`.
@@ -198,6 +192,12 @@ agy mcp add -e IPWHO_API_KEY=YOUR_KEY ipwho -- npx -y @ipwho/mcp-server
 
 # Hosted
 agy mcp add --type http -H "X-API-Key: YOUR_KEY" ipwho https://mcp.ipwho.org/mcp
+```
+
+Or install it as a plugin (hosted server; it asks for your key in its setup dialog):
+
+```bash
+agy plugin install https://github.com/lavrox/ipwho-mcp
 ```
 
 ### Grok Build (xAI's `grok` CLI)
