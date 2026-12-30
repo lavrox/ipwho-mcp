@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "ipwho": {
+      "url": "https://mcp.ipwho.org/mcp",
+      "headers": {
+        "X-API-Key": "${IPWHO_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "IPWHO_API_KEY",
+          "title": "IPWho.org API key",
+          "description": "Your IPWho.org API key. A free plan key works.",
+          "link": "https://www.ipwho.org/free-plan"
+        }
+      ]
+    }
+  }
+}

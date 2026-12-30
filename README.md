@@ -182,6 +182,12 @@ Or install it as an extension (hosted server; it asks for your key and keeps it 
 gemini extensions install https://github.com/lavrox/ipwho-mcp
 ```
 
+**Antigravity** (plugin; it asks for your key in its setup dialog):
+
+```bash
+agy plugin install https://github.com/lavrox/ipwho-mcp
+```
+
 ### Antigravity CLI (Google)
 
 Both commands write to `~/.gemini/config/mcp_config.json`.
