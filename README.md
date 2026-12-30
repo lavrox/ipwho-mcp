@@ -136,7 +136,7 @@ In claude.ai and Claude Desktop you can also skip OAuth and add the connector wi
 
 ## Other AI tools
 
-The `mcp add` commands for Codex, Gemini CLI, Antigravity CLI and Grok Build below were run, and the config each one writes was checked; the xAI API example and the Kiro link follow each vendor's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
+The `mcp add` commands for Codex, Gemini CLI, Antigravity CLI and Grok Build below were run, and the config each one writes was checked; the other setups on this page follow each vendor's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
 
 ### OpenAI Codex (CLI and IDE extension)
 
@@ -248,6 +248,47 @@ To add it by hand, put this in `~/.kiro/settings/mcp.json` (all projects) or `.k
   }
 }
 ```
+
+### Zed
+
+Add the hosted server to Zed's `settings.json` (open it with `zed: open settings`). The `headers` entry sends your key on every request:
+
+```json
+{
+  "context_servers": {
+    "ipwho": {
+      "url": "https://mcp.ipwho.org/mcp",
+      "headers": { "Authorization": "Bearer YOUR_KEY" }
+    }
+  }
+}
+```
+
+You can also use Settings > AI > MCP Servers > Add Server > Add Remote Server. Zed lists the server's tools in the Agent panel once it connects. Zed's own extension list is not taking new MCP servers at the moment (it points to the official MCP registry, where this server is listed), so this settings entry is the way to add it. If you leave out `headers`, Zed's documentation says it starts the standard MCP sign-in flow; this server supports that sign-in (see [Connect with OAuth](#connect-with-oauth-claude-and-chatgpt)).
+
+### goose
+
+Open this address in your browser to add the hosted server in goose Desktop:
+
+```
+goose://extension?type=streamable_http&url=https%3A%2F%2Fmcp.ipwho.org%2Fmcp&id=ipwho&name=IPWho.org&description=IP%20geolocation%3A%20location%20and%20network%20data%20for%20an%20IP%20address&header=X-API-Key%3DYOUR_KEY
+```
+
+It carries a placeholder key: replace `YOUR_KEY` with yours in the extension's request headers. Or add it by hand to `~/.config/goose/config.yaml`:
+
+```yaml
+extensions:
+  ipwho:
+    name: IPWho.org
+    type: streamable_http
+    uri: https://mcp.ipwho.org/mcp
+    headers:
+      X-API-Key: YOUR_KEY
+    enabled: true
+    timeout: 300
+```
+
+With this URL and header the server answers the MCP handshake and lists its tools; without the header it returns `401`.
 
 ### ChatGPT and the grok.com app
 
