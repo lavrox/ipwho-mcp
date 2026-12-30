@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ipwho",
+  "displayName": "IPWho.org",
+  "version": "0.1.1",
+  "description": "Look up the location and network of one IP address, or up to 100 in one call, with the IPWho.org IP geolocation API.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Where is 81.2.69.142, and which network is it on?",
+    "Look up 81.2.69.142 and 1.0.0.1 and compare their countries and networks",
+    "Which time zone and currency does 81.2.69.142 use?"
+  ],
+  "author": {
+    "name": "IPWho.org",
+    "url": "https://www.ipwho.org"
+  },
+  "homepage": "https://www.ipwho.org/docs/api/mcp-server",
+  "repository": "https://github.com/lavrox/ipwho-mcp",
+  "license": "MIT",
+  "keywords": [
+    "ip-geolocation",
+    "ip-lookup",
+    "geolocation",
+    "mcp"
+  ]
+}
