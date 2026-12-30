@@ -37,6 +37,12 @@ The server reads your key from the `IPWHO_API_KEY` environment variable. Node.js
 claude mcp add ipwho --env IPWHO_API_KEY=YOUR_KEY -- npx -y @ipwho/mcp-server
 ```
 
+Or install it as a plugin from this repository (hosted server; Claude Code asks for your key once and keeps it in its credential store):
+
+```
+/plugin install ipwho --marketplace lavrox/ipwho-mcp
+```
+
 ### Claude Desktop
 
 Settings → Developer → Edit Config (`claude_desktop_config.json`):
@@ -168,6 +174,12 @@ Hosted:
 
 ```bash
 gemini mcp add --scope user --transport http --header "X-API-Key: YOUR_KEY" ipwho https://mcp.ipwho.org/mcp
+```
+
+Or install it as an extension (hosted server; it asks for your key and keeps it in the system keychain):
+
+```bash
+gemini extensions install https://github.com/lavrox/ipwho-mcp
 ```
 
 ### Antigravity CLI (Google)

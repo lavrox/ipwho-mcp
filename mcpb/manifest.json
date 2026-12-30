@@ -1,0 +1,77 @@
+{
+  "manifest_version": "0.3",
+  "name": "ipwho-mcp",
+  "display_name": "IPWho.org IP Geolocation API",
+  "version": "0.1.1",
+  "description": "Official MCP server for the IPWho.org IP geolocation API: look up one IP address or up to 100 in one call.",
+  "long_description": "Look up IP addresses with the IPWho.org IP geolocation API from your AI assistant. One request returns location (country, region, city, postal code and coordinates), network (ASN, ISP and organisation), timezone, currency and country flag, plus basic VPN, Tor and threat-level signals. IP geolocation is approximate, especially at city level. Each lookup counts against your IPWho.org plan; a free plan key works.",
+  "author": {
+    "name": "IPWho.org",
+    "url": "https://www.ipwho.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lavrox/ipwho-mcp.git"
+  },
+  "homepage": "https://www.ipwho.org/docs/api/mcp-server",
+  "documentation": "https://www.ipwho.org/docs/api/mcp-server",
+  "support": "https://github.com/lavrox/ipwho-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "node_modules/@ipwho/mcp-server/dist/stdio.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/node_modules/@ipwho/mcp-server/dist/stdio.js"
+      ],
+      "env": {
+        "IPWHO_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "lookup_ip",
+      "description": "Look up one IPv4 or IPv6 address: location, timezone, currency, network and basic VPN, Tor and threat-level signals."
+    },
+    {
+      "name": "lookup_bulk",
+      "description": "Look up 1 to 100 addresses in one call."
+    },
+    {
+      "name": "lookup_me",
+      "description": "Look up the public IP of the machine running the server."
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "ip-geolocation",
+    "ip-lookup",
+    "geolocation",
+    "mcp"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "IPWho.org API key",
+      "description": "Your IPWho.org API key. A free plan key works (https://www.ipwho.org/free-plan).",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "privacy_policies": [
+    "https://lavrox.com/legal/privacy-policy"
+  ]
+}

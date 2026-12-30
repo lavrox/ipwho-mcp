@@ -1,0 +1,9 @@
+{
+  "name": "ipwho-mcpb",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Build folder for the one-click MCPB bundle; see README.md.",
+  "dependencies": {
+    "@ipwho/mcp-server": "0.1.1"
+  }
+}
