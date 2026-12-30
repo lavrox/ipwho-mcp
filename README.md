@@ -128,7 +128,7 @@ In claude.ai and Claude Desktop you can also skip OAuth and add the connector wi
 
 ## Other AI tools
 
-The Codex, Gemini CLI, Antigravity CLI and Grok Build commands below were run, and the config each one writes was checked; the xAI API example and the Kiro link follow each vendor's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
+The Codex, Gemini CLI, Antigravity CLI and Grok Build commands below were run, and the config each one writes was checked; the other setups on this page follow each vendor's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
 
 ### OpenAI Codex (CLI and IDE extension)
 
@@ -238,19 +238,23 @@ Add the hosted server to Zed's `settings.json` (open it with `zed: open settings
   "context_servers": {
     "ipwho": {
       "url": "https://mcp.ipwho.org/mcp",
-      "headers": { "X-API-Key": "YOUR_KEY" }
+      "headers": { "Authorization": "Bearer YOUR_KEY" }
     }
   }
 }
 ```
 
-You can also use Settings > AI > MCP Servers > Add Server > Add Remote Server. Zed lists the server's tools in the Agent panel once it connects. Zed's own extension list no longer takes new MCP servers (it points to the official MCP registry, where this server is listed), so this settings entry is the way to add it. If you leave out `headers`, Zed's documentation says it starts the standard MCP sign-in flow; this server supports that sign-in (see [Connect with OAuth](#connect-with-oauth-claude-and-chatgpt)), but it has not been tried in Zed.
+You can also use Settings > AI > MCP Servers > Add Server > Add Remote Server. Zed lists the server's tools in the Agent panel once it connects. Zed's own extension list is not taking new MCP servers at the moment (it points to the official MCP registry, where this server is listed), so this settings entry is the way to add it. If you leave out `headers`, Zed's documentation says it starts the standard MCP sign-in flow; this server supports that sign-in (see [Connect with OAuth](#connect-with-oauth-claude-and-chatgpt)).
 
 ### goose
 
-[Install in goose Desktop](goose://extension?type=streamable_http&url=https%3A%2F%2Fmcp.ipwho.org%2Fmcp&id=ipwho&name=IPWho.org&description=IP%20geolocation%3A%20location%20and%20network%20data%20for%20an%20IP%20address&header=X-API-Key%3DYOUR_KEY)
+Open this address in your browser to add the hosted server in goose Desktop:
 
-The link adds the hosted server with a placeholder key (GitHub may not make a `goose://` link clickable; paste it into your browser's address bar instead); replace `YOUR_KEY` with yours in the extension's request headers. Or add it by hand to `~/.config/goose/config.yaml`:
+```
+goose://extension?type=streamable_http&url=https%3A%2F%2Fmcp.ipwho.org%2Fmcp&id=ipwho&name=IPWho.org&description=IP%20geolocation%3A%20location%20and%20network%20data%20for%20an%20IP%20address&header=X-API-Key%3DYOUR_KEY
+```
+
+It carries a placeholder key: replace `YOUR_KEY` with yours in the extension's request headers. Or add it by hand to `~/.config/goose/config.yaml`:
 
 ```yaml
 extensions:
