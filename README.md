@@ -136,7 +136,7 @@ In claude.ai and Claude Desktop you can also skip OAuth and add the connector wi
 
 ## Other AI tools
 
-The `mcp add` commands for Codex, Gemini CLI, Antigravity CLI and Grok Build below were run, and the config each one writes was checked; the other setups on this page follow each vendor's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
+The `mcp add` commands for Codex, Gemini CLI, Antigravity CLI and Grok Build below write the config shown with each; the other setups on this page follow each vendor's documentation. "Local" runs the npm package on your machine; "hosted" sends your key in a header to `https://mcp.ipwho.org/mcp`, where `lookup_me` isn't offered. A command or file that contains your key keeps it in plain text (in your shell history or the tool's config file), so keep those files out of version control.
 
 ### OpenAI Codex (CLI and IDE extension)
 
